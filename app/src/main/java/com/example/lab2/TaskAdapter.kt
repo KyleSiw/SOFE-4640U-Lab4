@@ -11,8 +11,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class TaskAdapter(private var tasks: List<Task>) :
-    RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
+class TaskAdapter(
+    private var tasks: List<Task>,
+    private val onItemClick: (Task) -> Unit = {}
+) : RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
 
     class TaskViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val card: CardView = itemView.findViewById(R.id.taskCard)
@@ -36,7 +38,6 @@ class TaskAdapter(private var tasks: List<Task>) :
         val sdf = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
         holder.date.text = sdf.format(Date(task.date))
 
-
         val colorHex = when (task.color) {
             "Red" -> "#FFCDD2"
             "Blue" -> "#BBDEFB"
@@ -46,6 +47,10 @@ class TaskAdapter(private var tasks: List<Task>) :
             else -> "#FFFFFF"
         }
         holder.card.setCardBackgroundColor(Color.parseColor(colorHex))
+
+        holder.card.setOnClickListener {
+            onItemClick(task)
+        }
     }
 
     override fun getItemCount(): Int = tasks.size

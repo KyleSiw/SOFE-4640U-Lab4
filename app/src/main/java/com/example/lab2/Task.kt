@@ -5,5 +5,6 @@ data class Task(
     val name: String,
     val date: Long = System.currentTimeMillis(),
     val noteBody: String,
-    val color: String
+    val color: String,
+    val imageUri: String? = null
 )

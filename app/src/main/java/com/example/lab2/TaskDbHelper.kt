@@ -4,7 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class TaskDbHelper(context: Context): SQLiteOpenHelper(context, "tasks.db", null, 4) {
+class TaskDbHelper(context: Context): SQLiteOpenHelper(context, "tasks.db", null, 6) {
     override fun onCreate(db: SQLiteDatabase?) {
         db?.execSQL(
             """CREATE TABLE tasks (
@@ -13,7 +13,8 @@ class TaskDbHelper(context: Context): SQLiteOpenHelper(context, "tasks.db", null
                     date INTEGER NOT NULL,
                     noteBody TEXT,
                     color TEXT NOT NULL DEFAULT 'Red',
-                    task_created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                    task_created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    imageUri TEXT
                 )
                 """.trimIndent()
 
